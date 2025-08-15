@@ -1,0 +1,21 @@
+<mujoco model="inverted_pendulum">
+    <option gravity="0 0 -9.81"/>
+    <worldbody>
+        <!-- Pendulum Arm (Initially Vertical, no tilt) -->
+        <body name="pendulum" pos="0 0 0" quat="1 1 0 0">  <!-- Quaternion ensures vertical orientation -->
+            <geom type="capsule" size="0.05 1" rgba="0.2 0.8 0.2 1" pos="0 0 1"/>
+            
+            <!-- Ball at the free end of the pendulum -->
+            <body name="ball" pos="0 0 2">
+                <geom type="sphere" size="0.1" rgba="0.8 0.2 0.2 1"/>
+            </body>
+
+            <!-- Hinge Joint for the Pendulum -->
+            <joint name="pendulum_joint" type="hinge" axis="0 1 0" pos="0 0 1" range="-90 90"/>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor ctrllimited="true" ctrlrange="-3 3" gear="100" joint="pendulum_joint" name="pendulum_motor"/>
+    </actuator>
+</mujoco>
